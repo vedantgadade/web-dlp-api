@@ -148,7 +148,9 @@ def base_ytdlp():
         ),
     ]
 
-    # The PO-token server runs inside this same Render container. An explicit URL\n    # can override it, but the safe local default avoids a separate public service.\n    pot_provider_url = (os.getenv("POT_PROVIDER_URL") or "http://127.0.0.1:4416").rstrip("/")
+    # The PO-token server runs inside this same Render container. An explicit URL
+    # can override it, but the safe local default avoids a separate public service.
+    pot_provider_url = (os.getenv("POT_PROVIDER_URL") or "http://127.0.0.1:4416").rstrip("/")
 
     if pot_provider_url:
         command += [
