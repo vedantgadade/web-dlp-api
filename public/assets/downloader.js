@@ -174,6 +174,16 @@ input.addEventListener("keydown", (event) => {
   if (event.key === "Enter") detectBtn.click();
 });
 
+// Automatically check a URL after it is pasted, so users do not need
+// to press "Get download options" manually.
+input.addEventListener("paste", () => {
+  setTimeout(() => {
+    if (input.value.trim() && !detectBtn.disabled) {
+      detectBtn.click();
+    }
+  }, 50);
+});
+
 const presetUrl = new URLSearchParams(window.location.search).get("url");
 if (presetUrl) {
   input.value = presetUrl;
